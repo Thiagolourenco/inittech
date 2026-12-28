@@ -7,10 +7,24 @@ Site institucional da Inittech, empresa de desenvolvimento de aplicativos. Feito
 ```bash
 npm install
 npm run dev     # desenvolvimento em http://localhost:3000
-npm run build   # build de produção
-npm start       # servidor de produção
+npm run build   # gera o site estático em ./out
+npm start       # pré-visualiza ./out localmente com o Wrangler
 npm run lint
 ```
+
+## Publicação na Cloudflare
+
+O site é gerado como exportação estática do Next.js e servido como arquivos estáticos na Cloudflare. A configuração do Worker `inittech` fica em `wrangler.jsonc`.
+
+| Configuração | Valor |
+| --- | --- |
+| Comando de build | `npm run build` |
+| Diretório de saída | `out` |
+| Comando de deploy (Workers) | `npx wrangler deploy` |
+
+Defina `NEXT_PUBLIC_SITE_URL` como variável de build na Cloudflare (ou preencha `siteUrl` em `src/config/company.ts`) com o endereço público do site. Sem esse valor, o sitemap fica vazio e a imagem de compartilhamento aponta para `http://localhost:3000`.
+
+O arquivo `public/_headers` garante que a imagem de compartilhamento seja entregue como PNG.
 
 ## Dados da empresa
 
